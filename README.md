@@ -24,7 +24,6 @@ Timed Quiz App is a online quiz and scoreboard application built with modern web
 - **Secure Access:** Restricted to authorized admin accounts only.
 
 ##  Technologies
-
 ### Backend
 
 - **Node.js & Express:** Fast and flexible REST API.
@@ -38,3 +37,62 @@ Timed Quiz App is a online quiz and scoreboard application built with modern web
 - **React Router v6:** Client-side routing.
 - **Axios:** HTTP client for API requests.
 - **CSS3:** Custom responsive styling.
+
+##  Installation & Setup
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v14 or higher) must be installed.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/mchtyldzx/timed-quiz-app.git
+cd timed-quiz-app
+```
+
+### Step 2: Backend Setup
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+_The backend will run on `http://localhost:5000`._
+
+### Step 3: Frontend Setup (In a new terminal)
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+_The frontend will open at `http://localhost:3000`._
+
+> **Note:** The database (`quiz.db`) and sample questions are created automatically when you run the backend for the first time.
+
+
+
+##  Project Structure
+
+```
+timed-quiz-app/
+├── backend/                # Server-side code
+│   ├── middleware/         # Auth verification, etc.
+│   ├── routes/             # API routes (auth, quiz, admin)
+│   ├── server.js           # Main entry point
+│   ├── database.js         # SQLite connection & setup
+│   └── quiz.db             # Database file (generated)
+│
+├── frontend/               # Client-side code
+│   ├── public/             # Static assets
+│   └── src/
+│       ├── components/     # React components
+│       ├── App.js          # Main app component
+│       └── index.css       # Global styles
+└── 
+```
