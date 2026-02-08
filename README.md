@@ -75,7 +75,25 @@ _The frontend will open at `http://localhost:3000`._
 
 > **Note:** The database (`quiz.db`) and sample questions are created automatically when you run the backend for the first time.
 
+## 🔑 Creating an Admin Account
 
+To access the admin panel, you need an admin account.
+
+**Method 1: Using the Script**
+
+```bash
+cd backend
+node create-admin.js
+```
+
+_This creates user `admin@quiz.com` with password `admin123`._
+
+**Method 2: Manual SQL Update**
+To promote an existing user to admin:
+
+```sql
+UPDATE users SET is_admin = 1 WHERE email = 'user@email.com';
+```
 
 ##  Project Structure
 
@@ -96,3 +114,19 @@ timed-quiz-app/
 │       └── index.css       # Global styles
 └── 
 ```
+
+## 🔌 API Documentation
+
+The backend provides the following endpoints:
+
+| Method   | Endpoint                   | Description                   |
+| -------- | -------------------------- | ----------------------------- |
+| `POST`   | `/api/auth/register`       | Register new user             |
+| `POST`   | `/api/auth/login`          | User login                    |
+| `GET`    | `/api/quiz/questions`      | Get questions (Auth required) |
+| `POST`   | `/api/quiz/submit`         | Submit answers & score        |
+| `GET`    | `/api/scoreboard`          | Get global scoreboard         |
+| `GET`    | `/api/admin/questions`     | List all questions (Admin)    |
+| `POST`   | `/api/admin/questions`     | Add new question (Admin)      |
+| `PUT`    | `/api/admin/questions/:id` | Edit question (Admin)         |
+| `DELETE` | `/api/admin/questions/:id` | Delete question (Admin)       |
